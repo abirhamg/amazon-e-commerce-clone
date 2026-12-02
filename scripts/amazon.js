@@ -46,12 +46,21 @@ products.forEach((projects, index) => {
           Added
         </div>
 
-        <button class="add-to-cart-button button-primary">
+      <button class="add-to-cart-button button-primary js-add-to-cart"  data-projects-id="${projects.id}">
           Add to Cart
         </button>
       </div> `
 
 
 });
-console.log(productHTML);
+
 document.querySelector('.js-producs-grid').innerHTML = productHTML;
+
+document.querySelectorAll('.js-add-to-cart')
+  .forEach((button) => {
+    button.addEventListener('click', () => {
+      const projectId = button.dataset.projectsId;
+      console.log(projectId);
+      console.log('hello');
+    });
+  });
